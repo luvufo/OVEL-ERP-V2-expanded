@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head><script>if(!sessionStorage.getItem('ovel_test_user')){location.replace('index.html');}</script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201f1d">
+  <title>OVEL 자동견적 시스템</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="autoquote.css">
+</head>
+<body>
+<div class="aq-shell">
+  <aside class="aq-side" id="aqSide">
+    <a class="aq-brand" href="index.html"><span>O</span><div><b>OVEL</b><small>AUTO ESTIMATE</small></div></a>
+    <nav>
+      <button data-view="dashboard" class="active">⌂ <span>대시보드</span></button>
+      <button data-view="editor">＋ <span>새 견적 작성</span></button>
+      <button data-view="estimates">▤ <span>견적 내역</span></button>
+      <button data-view="customers">♙ <span>고객 관리</span></button>
+      <button data-view="catalog">□ <span>품목 관리</span></button>
+      <button data-view="settings">⚙ <span>설정</span></button>
+    </nav>
+    <div class="aq-side-foot"><small>OVEL ERP</small><a href="index.html">기존 ERP로 돌아가기 →</a></div>
+  </aside>
+  <main>
+    <header class="aq-top"><button class="menu" id="aqMenu">☰</button><div><small>OVEL DESIGN WORKSPACE</small><h1 id="viewTitle">자동견적 대시보드</h1></div><div class="top-actions"><span id="saveState">모든 내용 저장됨</span><button class="dark" id="topNew">＋ 새 견적</button></div></header>
+
+    <section class="aq-view active" id="dashboardView">
+      <div class="welcome"><div><small>SMART ESTIMATE SYSTEM</small><h2>정확한 원가,<br><em>명확한 수익.</em></h2><p>OVEL DESIGN의 견적과 마진을 한눈에 관리하세요.</p></div><button class="light" data-action="new">새 견적 만들기 →</button></div>
+      <div class="stat-grid"><article><span>전체 견적 건수</span><b id="statAll">0건</b></article><article><span>이번 달 견적</span><b id="statMonth">0건</b></article><article><span>전체 견적금액</span><b id="statAmount">₩0</b></article><article><span>예상 총이익</span><b id="statProfit">₩0</b></article><article class="lav"><span>계약 완료 금액</span><b id="statContract">₩0</b></article></div>
+      <div class="dash-grid"><div class="card"><div class="card-head"><div><small>RECENT</small><h3>최근 작성한 견적</h3></div><button data-go="estimates">전체보기 →</button></div><div id="recentEstimates"></div></div><div class="card quick"><div class="card-head"><div><small>QUICK MENU</small><h3>빠른 실행</h3></div></div><div class="quick-grid"><button data-action="new">＋<span>새 견적</span></button><button data-go="customers">♙<span>고객 관리</span></button><button data-go="catalog">□<span>품목 관리</span></button><button data-go="estimates">▤<span>견적 내역</span></button><button data-go="settings">⚙<span>설정</span></button></div></div></div>
+    </section>
+
+    <section class="aq-view" id="editorView">
+      <div class="editor-head"><div><span class="status-dot"></span><select id="quoteStatus"></select><b id="quoteNo">OVEL-00000000-001</b></div><div><button class="outline" id="previewCustomer">고객용 미리보기</button><button class="outline" id="previewAdmin">관리자용 미리보기</button><button class="dark" id="saveQuote">견적 저장</button></div></div>
+      <div class="editor-layout"><div class="editor-main">
+        <div class="section-card"><div class="section-title"><span>01</span><div><h3>고객 및 현장 정보</h3><p>견적을 받을 고객과 현장 정보를 입력하세요.</p></div></div><div class="form-grid" id="clientFields">
+          <label>고객명<input id="customerName" placeholder="고객명"></label><label>연락처<input id="phone" inputmode="tel" placeholder="010-0000-0000"></label><label>이메일<input id="email" type="email" placeholder="email@example.com"></label><label>현장명<input id="siteName" placeholder="예: 해운대 아파트 32평"></label><label class="wide">공사 주소<input id="address" placeholder="현장 주소"></label><label>견적 작성일<input id="writeDate" type="date"></label><label>유효기간<input id="validUntil" type="date"></label><label>예상 공사 기간<input id="period" placeholder="예: 6주"></label><label>담당자<input id="manager" placeholder="담당자명"></label><label class="wide">특이사항<textarea id="clientNote" placeholder="고객 요청사항 또는 현장 특이사항"></textarea></label>
+        </div></div>
+        <div class="section-card"><div class="section-title"><span>02</span><div><h3>공간 정보</h3><p>면적은 ㎡와 평으로 자동 변환됩니다.</p></div></div><div class="form-grid"><label>공사 유형<select id="projectType"></select></label><label>공사 범위<select id="workScope"></select></label><label>공급면적 (㎡)<input id="supplySqm" type="number" min="0" step="0.01"></label><label>전용면적 (㎡)<input id="exclusiveSqm" type="number" min="0" step="0.01"></label><label>평수<input id="pyeong" type="number" min="0" step="0.01"></label></div></div>
+        <div class="section-card items-card"><div class="section-title item-title"><span>03</span><div><h3>견적 품목</h3><p>공종별 원가와 마진을 입력하세요.</p></div><button class="dark" id="addItem">＋ 품목 추가</button></div><div class="catalog-pick"><input id="catalogSearch" list="catalogList" placeholder="저장된 품목 검색 후 불러오기"><datalist id="catalogList"></datalist><button class="outline" id="loadCatalog">불러오기</button></div><div class="item-scroll"><table class="items-table"><thead><tr><th>공종 / 품목</th><th>규격 / 단위</th><th>수량</th><th>재료원가</th><th>인건비</th><th>외주/기타</th><th>마진율</th><th>최종금액</th><th></th></tr></thead><tbody id="itemRows"></tbody></table></div></div>
+        <div class="section-card"><div class="section-title"><span>04</span><div><h3>공통 비용</h3><p>정액 또는 공급가액 대비 비율로 입력하세요.</p></div></div><div class="cost-grid" id="commonCosts"></div></div>
+      </div>
+      <aside class="summary" id="summaryBox"><div class="summary-head"><small>LIVE SUMMARY</small><h3>실시간 견적 요약</h3></div><div class="margin-setting"><label>기본 마진율 <b><input id="defaultMargin" type="number" min="0" max="500">%</b></label><input id="marginRange" type="range" min="0" max="300" step="5"><p>마진율 150%는 원가에 원가의 150%를 추가하는 방식이며, 판매가는 원가의 2.5배로 계산됩니다.</p><div id="marginBadge"></div></div><div id="summaryLines"></div><div class="grand-total"><span>최종 견적금액</span><b id="grandTotal">₩0</b><small id="profitRate">예상 이익률 0%</small></div><div id="profitWarning" class="warning hidden">현재 견적은 원가 이하이거나 손실이 발생할 수 있습니다.</div><div id="discountWarning" class="warning soft hidden">할인 적용으로 실제 마진이 목표보다 크게 낮아졌습니다.</div><div class="payment-plan" id="paymentPlan"></div></aside>
+      </div>
+    </section>
+
+    <section class="aq-view" id="estimatesView"><div class="page-intro"><div><small>ESTIMATE HISTORY</small><h2>견적 내역</h2></div><button class="dark" data-action="new">＋ 새 견적</button></div><div class="filter-card"><input id="quoteSearch" placeholder="고객명 또는 현장명 검색"><input id="dateFilter" type="month"><select id="statusFilter"></select><input id="minAmount" type="number" placeholder="최소 금액"><input id="maxAmount" type="number" placeholder="최대 금액"><input id="managerFilter" placeholder="담당자"></div><div class="table-card"><table><thead><tr><th>견적번호</th><th>고객 / 현장</th><th>작성일</th><th>최종 견적금액</th><th>예상 이익</th><th>상태</th><th>담당자</th><th>관리</th></tr></thead><tbody id="quoteList"></tbody></table></div></section>
+    <section class="aq-view" id="customersView"><div class="page-intro"><div><small>CLIENTS</small><h2>고객 관리</h2></div></div><div class="filter-card"><input id="customerSearch" placeholder="고객명, 연락처, 현장명 검색"></div><div id="customerCards" class="customer-grid"></div></section>
+    <section class="aq-view" id="catalogView"><div class="page-intro"><div><small>ITEM DATABASE</small><h2>품목 관리</h2></div><button class="dark" id="newCatalog">＋ 품목 등록</button></div><div class="filter-card"><input id="catalogPageSearch" placeholder="공종, 품목명, 거래처 검색"></div><div class="table-card"><table><thead><tr><th>공종</th><th>품목 / 규격</th><th>단위</th><th>기본 원가</th><th>마진율</th><th>거래처</th><th>최근 수정일</th><th>관리</th></tr></thead><tbody id="catalogTable"></tbody></table></div></section>
+    <section class="aq-view" id="settingsView"><div class="page-intro"><div><small>ADMIN SETTINGS</small><h2>설정</h2></div><button class="dark" id="saveSettings">설정 저장</button></div><div class="settings-grid"><div class="section-card"><h3>회사 정보</h3><div class="form-grid"><label>회사명<input id="setCompany"></label><label>대표자명<input id="setCeo"></label><label>사업자등록번호<input id="setBiz"></label><label>연락처<input id="setPhone"></label><label>이메일<input id="setEmail"></label><label class="wide">주소<input id="setAddress"></label><label class="wide">계좌번호<input id="setAccount"></label><label>로고 이미지<input id="setLogo" type="file" accept="image/*"></label><label>직인 이미지<input id="setStamp" type="file" accept="image/*"></label></div></div><div class="section-card"><h3>견적 기본값</h3><div class="form-grid"><label>기본 마진율 (%)<input id="setMargin" type="number"></label><label>부가세율 (%)<input id="setVat" type="number"></label><label>유효기간 (일)<input id="setValid" type="number"></label><label>계약금 (%)<input id="setDeposit" type="number"></label><label>중도금 (%)<input id="setInterim" type="number"></label><label>잔금 (%)<input id="setBalance" type="number"></label><label class="wide">견적서 안내 문구<textarea id="setNotice"></textarea></label><label class="wide">결제 조건<textarea id="setTerms"></textarea></label></div></div></div></section>
+  </main>
+</div>
+
+<dialog id="catalogDialog"><form id="catalogForm" method="dialog"><div class="modal-head"><div><small>ITEM DATABASE</small><h2 id="catalogModalTitle">품목 등록</h2></div><button type="button" class="x" data-close="catalogDialog">×</button></div><input type="hidden" id="catId"><div class="form-grid"><label>공종<select id="catTrade"></select></label><label>품목명<input id="catName" required></label><label>규격<input id="catSpec"></label><label>단위<select id="catUnit"></select></label><label>재료 원가<input id="catMaterial" type="number" min="0"></label><label>인건비<input id="catLabor" type="number" min="0"></label><label>외주비<input id="catOutsource" type="number" min="0"></label><label>기본 마진율<input id="catMargin" type="number" min="0"></label><label>거래처<input id="catVendor"></label><label class="wide">메모<textarea id="catMemo"></textarea></label></div><div class="modal-actions"><button type="button" class="outline" data-close="catalogDialog">취소</button><button class="dark" type="submit">저장</button></div></form></dialog>
+
+<dialog id="previewDialog" class="preview-dialog"><div class="preview-tools"><b id="previewModeTitle">고객용 견적서</b><div><button class="outline" id="mobilePreview">모바일 보기</button><button class="outline" id="saveImage">이미지 저장</button><button class="outline" id="printPreview">인쇄 / PDF</button><button class="x" data-close="previewDialog">×</button></div></div><div id="printArea" class="estimate-paper"></div></dialog>
+<div id="aqToast"></div>
+<script src="quote-calculator.js"></script><script src="autoquote.js"></script>
+</body></html>
