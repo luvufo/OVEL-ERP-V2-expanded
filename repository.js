@@ -11,3 +11,4 @@ export const customersRepo=repo('customers');
 export const projectsRepo=repo('projects');
 export const vendorsRepo=repo('vendors');
 export const ordersRepo=repo('orders');
+export const schedulesRepo=repo('schedules');

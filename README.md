@@ -1,37 +1,24 @@
-# OVEL ERP V2
+# OVEL ERP V3
 
-기존 `OVEL-autoquote-v2`의 디자인과 자동견적 기능을 그대로 유지하면서 고객·현장·거래처·발주 기능을 같은 UI로 확장한 브라우저 기반 ERP입니다.
+V2 자동견적 UI를 유지하면서 ERP 기능을 확장한 브라우저 로컬 저장 버전입니다.
 
-## 실행
-`index.html`을 열면 ERP 대시보드가 시작되고, 사이드바의 **자동견적 V2** 메뉴에서 기존 견적 시스템을 그대로 사용할 수 있습니다.
-
-## 주요 파일
-- `index.html`, `erp.css`, `erp.js`: V2 디자인의 ERP 화면
-- `autoquote.html`, `autoquote.css`, `autoquote.js`: 기존 자동견적 V2
-- `storage.js`: localStorage 접근 전담
-- `repository.js`: 고객·현장·거래처·발주 CRUD 계층
-- `api.js`: 향후 NAS Node.js API 주소 및 호출 교체 지점
-- `auth.js`: 테스트 로그인 분리 파일
-- `quote-calculator.js`: 견적 계산 로직
-
-## 현재 저장 방식
-고객·현장·거래처·발주는 `storage.js`를 통해 브라우저 localStorage에 저장됩니다. 화면 코드에서 localStorage를 직접 호출하지 않습니다.
-
-## NAS 전환
-1. `api.js`의 `API_BASE_URL`에 NAS Node.js API 주소를 설정합니다.
-2. `repository.js` 내부 CRUD를 `api()` 호출로 교체합니다.
-3. 화면과 데이터 ID 연결 구조는 그대로 유지할 수 있습니다.
-
-## 데이터 연결
-- 현장: `customerId`
-- 발주: `projectId`, `vendorId`
-- 견적 확장 시: `customerId`, `projectId`, `estimateId`
-
-## 백업
-ERP의 **백업 / 설정** 메뉴에서 전체 JSON 내보내기와 불러오기를 사용할 수 있습니다.
-
-## 테스트 로그인
+## 로그인
 - 이름: 박수현
 - 비밀번호: 0902
-- 로그인 상태는 현재 브라우저 탭의 `sessionStorage`에만 저장됩니다.
-- 이 로그인은 GitHub Pages에서 동작하는 테스트용이며 실제 보안 인증이 아닙니다. NAS/Node.js 서버 연결 후 서버 인증으로 교체해야 합니다.
+
+## V3 추가 기능
+- 자동견적 V2 저장 견적을 ERP 견적 현황에서 조회
+- 현장 단계: 상담 → 실측 → 견적 → 계약 → 철거 → 목공 → 마감 → 완료 → AS
+- 일정 관리: 실측, 미팅, 공사, 발주, 기타
+- 대시보드 진행 파이프라인 및 예정 일정
+- 고객, 현장, 거래처, 발주 CRUD
+- ERP 기본 마진율 설정
+- V2 견적을 포함한 JSON 전체 백업/불러오기
+
+## 저장 방식
+현재 ERP 데이터는 `storage.js`를 통해 localStorage에 저장됩니다. 화면 코드에서 localStorage를 직접 호출하지 않습니다. 자동견적 V2의 기존 견적 데이터는 호환성을 위해 기존 키를 읽습니다.
+
+## NAS 전환
+향후 `repository.js` 내부 CRUD를 `api.js` 호출로 교체하면 UI를 유지한 채 Synology NAS Node.js API와 MariaDB로 전환할 수 있습니다.
+
+> 현재 로그인은 GitHub Pages에서 동작하는 테스트 로그인으로 보안 기능이 아닙니다. 실제 운영 시 서버 인증으로 교체해야 합니다.

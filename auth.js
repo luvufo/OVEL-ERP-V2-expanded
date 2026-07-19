@@ -5,7 +5,7 @@ const TEST_PASSWORD='0902';
 export const auth={
   login(name,password){
     const cleanName=String(name||'').trim();
-    const cleanPassword=String(password||'');
+    const cleanPassword=String(password||'').trim();
     if(cleanName!==TEST_NAME||cleanPassword!==TEST_PASSWORD){
       return {ok:false,message:'이름 또는 비밀번호가 올바르지 않습니다.'};
     }
